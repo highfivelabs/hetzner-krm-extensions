@@ -1,0 +1,57 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/networks/4711",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/networks/4711/actions/add_route",
+      "body": "{\"destination\":\"10.100.1.0/24\",\"gateway\":\"10.0.1.1\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000025,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000025",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000025\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/4711",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"routes\":[{\"destination\":\"10.100.1.0/24\"}]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/4711",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"routes\":[{\"destination\":\"10.100.1.0/24\"}]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/networks/4711/actions/delete_route",
+      "body": "{\"destination\":\"10.100.1.0/24\",\"gateway\":\"10.0.1.1\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000026,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000026",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000026\",\"status\":\"success\"}}\n"
+    }
+  ]
+}

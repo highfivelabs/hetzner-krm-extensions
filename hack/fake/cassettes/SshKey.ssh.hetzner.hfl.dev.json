@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/ssh_keys",
+      "body": "{\"name\":\"My ssh key\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"ssh_key\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"b7:2f:30:a0:2f:6c:58:6c:21:04:58:61:ba:06:3b:2f\",\"id\":270000009,\"name\":\"My ssh key\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ssh_keys/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ssh_key\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"b7:2f:30:a0:2f:6c:58:6c:21:04:58:61:ba:06:3b:2f\",\"id\":270000009,\"name\":\"My ssh key\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ssh_keys/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ssh_key\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"b7:2f:30:a0:2f:6c:58:6c:21:04:58:61:ba:06:3b:2f\",\"id\":270000009,\"name\":\"My ssh key\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/ssh_keys/270000009",
+      "body": "{\"name\":\"changed-name\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ssh_key\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"b7:2f:30:a0:2f:6c:58:6c:21:04:58:61:ba:06:3b:2f\",\"id\":270000009,\"name\":\"changed-name\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ssh_keys/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ssh_key\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"b7:2f:30:a0:2f:6c:58:6c:21:04:58:61:ba:06:3b:2f\",\"id\":270000009,\"name\":\"changed-name\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/ssh_keys/270000009",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ssh_key\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"b7:2f:30:a0:2f:6c:58:6c:21:04:58:61:ba:06:3b:2f\",\"id\":270000009,\"name\":\"hfl-live-drift\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ssh_keys/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ssh_key\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"b7:2f:30:a0:2f:6c:58:6c:21:04:58:61:ba:06:3b:2f\",\"id\":270000009,\"name\":\"hfl-live-drift\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/ssh_keys/270000009",
+      "body": "{\"name\":\"changed-name\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ssh_key\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"b7:2f:30:a0:2f:6c:58:6c:21:04:58:61:ba:06:3b:2f\",\"id\":270000009,\"name\":\"changed-name\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ssh_keys/270000009",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ssh_key\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"b7:2f:30:a0:2f:6c:58:6c:21:04:58:61:ba:06:3b:2f\",\"id\":270000009,\"name\":\"changed-name\",\"public_key\":\"ssh-rsa AAAjjk76kgf...Xt\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/ssh_keys/270000009",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/ssh_keys/270000009",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

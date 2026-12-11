@@ -1,0 +1,28 @@
+# A firewall applied to one server: POST
+# /firewalls/{id}/actions/apply_to_resources, undone by
+# .../remove_from_resources; read back in the firewall's applied_to.
+terraform: [hcloud_firewall_attachment]
+kind: FirewallServerAttachment
+group: firewall
+shape: assoc
+params:
+  firewall_id: {type: integer}
+fields:
+  server: {type: integer}
+required: [server]
+envelope: firewall
+link: {at: applied_to, key: server/id, field: server}
+create:
+  method: POST
+  path: /firewalls/{firewall_id}/actions/apply_to_resources
+  request: {apply_to: [{type: server, server: {id: "{server}"}}]}
+  await: {id: actions/0/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /firewalls/{firewall_id}
+delete:
+  method: POST
+  path: /firewalls/{firewall_id}/actions/remove_from_resources
+  request: {remove_from: [{type: server, server: {id: "{server}"}}]}
+  await: {id: actions/0/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {firewall_id: 4711, server: 42}

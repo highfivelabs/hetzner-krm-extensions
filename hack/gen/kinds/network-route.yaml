@@ -1,0 +1,29 @@
+# A route of a network: POST /networks/{id}/actions/add_route, undone by
+# .../delete_route with the same destination and gateway; read back in the
+# network's routes.
+terraform: [hcloud_network_route]
+kind: NetworkRoute
+group: network
+shape: assoc
+params:
+  network_id: {type: integer}
+fields:
+  destination: {type: string}
+  gateway: {type: string}
+required: [destination, gateway]
+envelope: network
+link: {at: routes, key: destination, field: destination}
+create:
+  method: POST
+  path: /networks/{network_id}/actions/add_route
+  request: {destination: "{destination}", gateway: "{gateway}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /networks/{network_id}
+delete:
+  method: POST
+  path: /networks/{network_id}/actions/delete_route
+  request: {destination: "{destination}", gateway: "{gateway}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {network_id: 4711, destination: 10.100.1.0/24, gateway: 10.0.1.1}

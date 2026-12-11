@@ -1,0 +1,27 @@
+# A floating IP assigned to a server: POST
+# /floating_ips/{id}/actions/assign, undone by .../unassign; read back as
+# the floating IP's server (null when unassigned).
+terraform: [hcloud_floating_ip_assignment]
+kind: FloatingIpAssignment
+group: floating
+shape: assoc
+params:
+  floating_ip_id: {type: integer}
+fields:
+  server: {type: integer}
+required: [server]
+envelope: floating_ip
+link: {at: server, one: true, field: server}
+create:
+  method: POST
+  path: /floating_ips/{floating_ip_id}/actions/assign
+  request: {server: "{server}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /floating_ips/{floating_ip_id}
+delete:
+  method: POST
+  path: /floating_ips/{floating_ip_id}/actions/unassign
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {floating_ip_id: 4711, server: 42}

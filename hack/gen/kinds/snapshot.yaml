@@ -1,0 +1,31 @@
+# A snapshot of a server: made by POST /servers/{id}/actions/create_image,
+# which answers the image and the action that fills it; then read, updated
+# and deleted as an image (/images/{id}).
+terraform: [hcloud_snapshot]
+kind: Snapshot
+group: server
+shape: crud
+params:
+  server_id:
+    type: integer
+fields:
+  description: {type: string}
+  labels: {type: object, additionalProperties: {type: string}}
+envelope: image
+id:
+  from: id
+create:
+  method: POST
+  path: /servers/{server_id}/actions/create_image
+  request: {type: snapshot, description: "{description}", labels: "{labels}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error], timeout: 1800}
+read:
+  method: GET
+  path: /images/{id}
+update:
+  method: PUT
+  path: /images/{id}
+delete:
+  method: DELETE
+  path: /images/{id}
+sample: {server_id: 42, description: before-upgrade}

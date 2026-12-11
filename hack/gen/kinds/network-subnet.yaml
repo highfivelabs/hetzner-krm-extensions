@@ -1,0 +1,30 @@
+# A subnet of a network: POST /networks/{id}/actions/add_subnet, undone by
+# .../delete_subnet with its ip_range; read back in the network's subnets.
+terraform: [hcloud_network_subnet]
+kind: NetworkSubnet
+group: network
+shape: assoc
+params:
+  network_id: {type: integer}
+fields:
+  type: {type: string, enum: [cloud, server, vswitch]}
+  ip_range: {type: string}
+  network_zone: {type: string}
+  vswitch_id: {type: integer}
+required: [type, ip_range, network_zone]
+envelope: network
+link: {at: subnets, key: ip_range, field: ip_range}
+create:
+  method: POST
+  path: /networks/{network_id}/actions/add_subnet
+  request: {type: "{type}", ip_range: "{ip_range}", network_zone: "{network_zone}", vswitch_id: "{vswitch_id}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /networks/{network_id}
+delete:
+  method: POST
+  path: /networks/{network_id}/actions/delete_subnet
+  request: {ip_range: "{ip_range}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {network_id: 4711, type: cloud, ip_range: 10.0.1.0/24, network_zone: eu-central}

@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/placement_groups",
+      "body": "{\"name\":\"my Placement Group\",\"type\":\"spread\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"placement_group\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000006,\"name\":\"my Placement Group\",\"servers\":[],\"type\":\"spread\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/placement_groups/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"placement_group\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000006,\"name\":\"my Placement Group\",\"servers\":[],\"type\":\"spread\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/placement_groups/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"placement_group\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000006,\"name\":\"my Placement Group\",\"servers\":[],\"type\":\"spread\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/placement_groups/270000006",
+      "body": "{\"name\":\"changed-name\",\"type\":\"spread\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"placement_group\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000006,\"name\":\"changed-name\",\"servers\":[],\"type\":\"spread\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/placement_groups/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"placement_group\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000006,\"name\":\"changed-name\",\"servers\":[],\"type\":\"spread\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/placement_groups/270000006",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"placement_group\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000006,\"name\":\"hfl-live-drift\",\"servers\":[],\"type\":\"spread\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/placement_groups/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"placement_group\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000006,\"name\":\"hfl-live-drift\",\"servers\":[],\"type\":\"spread\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/placement_groups/270000006",
+      "body": "{\"name\":\"changed-name\",\"type\":\"spread\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"placement_group\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000006,\"name\":\"changed-name\",\"servers\":[],\"type\":\"spread\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/placement_groups/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"placement_group\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000006,\"name\":\"changed-name\",\"servers\":[],\"type\":\"spread\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/placement_groups/270000006",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/placement_groups/270000006",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

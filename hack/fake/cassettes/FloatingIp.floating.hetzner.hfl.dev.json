@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/floating_ips",
+      "body": "{\"type\":\"ipv6\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"floating_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000003,\"ip\":\"2001:db8::/64\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/floating_ips/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"floating_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000003,\"ip\":\"2001:db8::/64\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/floating_ips/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"floating_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000003,\"ip\":\"2001:db8::/64\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/floating_ips/270000003",
+      "body": "{\"type\":\"changed-type\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"floating_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000003,\"ip\":\"2001:db8::/64\",\"protection\":{\"delete\":false},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/floating_ips/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"floating_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000003,\"ip\":\"2001:db8::/64\",\"protection\":{\"delete\":false},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/floating_ips/270000003",
+      "body": "{\"type\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"floating_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000003,\"ip\":\"2001:db8::/64\",\"protection\":{\"delete\":false},\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/floating_ips/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"floating_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000003,\"ip\":\"2001:db8::/64\",\"protection\":{\"delete\":false},\"type\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/floating_ips/270000003",
+      "body": "{\"type\":\"changed-type\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"floating_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000003,\"ip\":\"2001:db8::/64\",\"protection\":{\"delete\":false},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/floating_ips/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"floating_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000003,\"ip\":\"2001:db8::/64\",\"protection\":{\"delete\":false},\"type\":\"changed-type\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/floating_ips/270000003",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/floating_ips/270000003",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

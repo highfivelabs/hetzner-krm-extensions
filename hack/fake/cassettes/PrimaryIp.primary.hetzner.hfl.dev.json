@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/primary_ips",
+      "body": "{\"name\":\"my-resource\",\"type\":\"ipv6\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"primary_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000007,\"ip\":\"2001:db8::/64\",\"name\":\"my-resource\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/primary_ips/270000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"primary_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000007,\"ip\":\"2001:db8::/64\",\"name\":\"my-resource\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/primary_ips/270000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"primary_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000007,\"ip\":\"2001:db8::/64\",\"name\":\"my-resource\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/primary_ips/270000007",
+      "body": "{\"name\":\"changed-name\",\"type\":\"ipv6\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"primary_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000007,\"ip\":\"2001:db8::/64\",\"name\":\"changed-name\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/primary_ips/270000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"primary_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000007,\"ip\":\"2001:db8::/64\",\"name\":\"changed-name\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/primary_ips/270000007",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"primary_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000007,\"ip\":\"2001:db8::/64\",\"name\":\"hfl-live-drift\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/primary_ips/270000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"primary_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000007,\"ip\":\"2001:db8::/64\",\"name\":\"hfl-live-drift\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/primary_ips/270000007",
+      "body": "{\"name\":\"changed-name\",\"type\":\"ipv6\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"primary_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000007,\"ip\":\"2001:db8::/64\",\"name\":\"changed-name\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/primary_ips/270000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"primary_ip\":{\"blocked\":false,\"created\":\"2016-01-30T23:55:00Z\",\"dns_ptr\":[],\"id\":270000007,\"ip\":\"2001:db8::/64\",\"name\":\"changed-name\",\"protection\":{\"delete\":false},\"type\":\"ipv6\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/primary_ips/270000007",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/primary_ips/270000007",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/firewalls/4711",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/firewalls/4711/actions/apply_to_resources",
+      "body": "{\"apply_to\":[{\"label_selector\":{\"selector\":\"env=prod\"},\"type\":\"label_selector\"}]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"status\":\"in-progress\"},\"actions\":{\"0\":{\"id\":990000007}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000007",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"status\":\"success\"},\"actions\":{\"0\":{\"id\":\"990000007\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/firewalls/4711",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"firewall\":{\"applied_to\":[{\"label_selector\":{\"selector\":\"env=prod\"}}]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/firewalls/4711",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"firewall\":{\"applied_to\":[{\"label_selector\":{\"selector\":\"env=prod\"}}]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/firewalls/4711/actions/remove_from_resources",
+      "body": "{\"remove_from\":[{\"label_selector\":{\"selector\":\"env=prod\"},\"type\":\"label_selector\"}]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"status\":\"in-progress\"},\"actions\":{\"0\":{\"id\":990000008}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000008",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"status\":\"success\"},\"actions\":{\"0\":{\"id\":\"990000008\"}}}\n"
+    }
+  ]
+}

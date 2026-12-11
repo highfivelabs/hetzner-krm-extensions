@@ -1,0 +1,33 @@
+# A server in a private network: POST
+# /servers/{id}/actions/attach_to_network, undone by
+# .../detach_from_network; read back in the server's private_net.
+terraform: [hcloud_server_network]
+kind: ServerNetwork
+group: server
+shape: assoc
+params:
+  server_id: {type: integer}
+fields:
+  network: {type: integer}
+  ip: {type: string}
+  ip_range: {type: string}
+  alias_ips:
+    type: array
+    items: {type: string}
+required: [network]
+envelope: server
+link: {at: private_net, key: network, field: network}
+create:
+  method: POST
+  path: /servers/{server_id}/actions/attach_to_network
+  request: {network: "{network}", ip: "{ip}", ip_range: "{ip_range}", alias_ips: "{alias_ips}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /servers/{server_id}
+delete:
+  method: POST
+  path: /servers/{server_id}/actions/detach_from_network
+  request: {network: "{network}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {server_id: 42, network: 4711}

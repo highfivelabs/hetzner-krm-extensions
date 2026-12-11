@@ -1,0 +1,218 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# The manager reads Connections in every namespace it reconciles, and
+# Secrets only by name, in the namespace of the object that names them
+# (get; create and update for writeSecretRef): it never lists or watches
+# Secrets. Narrow the binding per namespace if that is too broad.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: manager
+  namespace: hetzner-krm-extensions-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hetzner-krm-extensions-manager
+rules:
+- apiGroups:
+  - certificate.hetzner.hfl.dev
+  - firewall.hetzner.hfl.dev
+  - floating.hetzner.hfl.dev
+  - inference.hetzner.hfl.dev
+  - load.hetzner.hfl.dev
+  - network.hetzner.hfl.dev
+  - placement.hetzner.hfl.dev
+  - primary.hetzner.hfl.dev
+  - server.hetzner.hfl.dev
+  - ssh.hetzner.hfl.dev
+  - storage.hetzner.hfl.dev
+  - volume.hetzner.hfl.dev
+  - zone.hetzner.hfl.dev
+  resources:
+  - certificates
+  - firewalllabelattachments
+  - firewalls
+  - firewallserverattachments
+  - floatingipassignments
+  - floatingiprdnses
+  - floatingips
+  - inferencetokens
+  - loadbalanceriptargets
+  - loadbalancerlabeltargets
+  - loadbalancernetworks
+  - loadbalancers
+  - loadbalancerservertargets
+  - loadbalancerservices
+  - networkroutes
+  - networks
+  - networksubnets
+  - placementgroups
+  - primaryiprdnses
+  - primaryips
+  - servernetworks
+  - servers
+  - snapshots
+  - sshkeys
+  - storageboxes
+  - storageboxsnapshots
+  - storageboxsubaccounts
+  - volumeattachments
+  - volumes
+  - zonerecords
+  - zonerrsets
+  - zones
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - certificate.hetzner.hfl.dev
+  - firewall.hetzner.hfl.dev
+  - floating.hetzner.hfl.dev
+  - inference.hetzner.hfl.dev
+  - load.hetzner.hfl.dev
+  - network.hetzner.hfl.dev
+  - placement.hetzner.hfl.dev
+  - primary.hetzner.hfl.dev
+  - server.hetzner.hfl.dev
+  - ssh.hetzner.hfl.dev
+  - storage.hetzner.hfl.dev
+  - volume.hetzner.hfl.dev
+  - zone.hetzner.hfl.dev
+  resources:
+  - certificates/status
+  - firewalllabelattachments/status
+  - firewalls/status
+  - firewallserverattachments/status
+  - floatingipassignments/status
+  - floatingiprdnses/status
+  - floatingips/status
+  - inferencetokens/status
+  - loadbalanceriptargets/status
+  - loadbalancerlabeltargets/status
+  - loadbalancernetworks/status
+  - loadbalancers/status
+  - loadbalancerservertargets/status
+  - loadbalancerservices/status
+  - networkroutes/status
+  - networks/status
+  - networksubnets/status
+  - placementgroups/status
+  - primaryiprdnses/status
+  - primaryips/status
+  - servernetworks/status
+  - servers/status
+  - snapshots/status
+  - sshkeys/status
+  - storageboxes/status
+  - storageboxsnapshots/status
+  - storageboxsubaccounts/status
+  - volumeattachments/status
+  - volumes/status
+  - zonerecords/status
+  - zonerrsets/status
+  - zones/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - certificate.hetzner.hfl.dev
+  - firewall.hetzner.hfl.dev
+  - floating.hetzner.hfl.dev
+  - inference.hetzner.hfl.dev
+  - load.hetzner.hfl.dev
+  - network.hetzner.hfl.dev
+  - placement.hetzner.hfl.dev
+  - primary.hetzner.hfl.dev
+  - server.hetzner.hfl.dev
+  - ssh.hetzner.hfl.dev
+  - storage.hetzner.hfl.dev
+  - volume.hetzner.hfl.dev
+  - zone.hetzner.hfl.dev
+  resources:
+  - certificates/finalizers
+  - firewalllabelattachments/finalizers
+  - firewalls/finalizers
+  - firewallserverattachments/finalizers
+  - floatingipassignments/finalizers
+  - floatingiprdnses/finalizers
+  - floatingips/finalizers
+  - inferencetokens/finalizers
+  - loadbalanceriptargets/finalizers
+  - loadbalancerlabeltargets/finalizers
+  - loadbalancernetworks/finalizers
+  - loadbalancers/finalizers
+  - loadbalancerservertargets/finalizers
+  - loadbalancerservices/finalizers
+  - networkroutes/finalizers
+  - networks/finalizers
+  - networksubnets/finalizers
+  - placementgroups/finalizers
+  - primaryiprdnses/finalizers
+  - primaryips/finalizers
+  - servernetworks/finalizers
+  - servers/finalizers
+  - snapshots/finalizers
+  - sshkeys/finalizers
+  - storageboxes/finalizers
+  - storageboxsnapshots/finalizers
+  - storageboxsubaccounts/finalizers
+  - volumeattachments/finalizers
+  - volumes/finalizers
+  - zonerecords/finalizers
+  - zonerrsets/finalizers
+  - zones/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - core.hetzner.hfl.dev
+  resources:
+  - connections
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - get
+  - create
+  - update
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hetzner-krm-extensions-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: hetzner-krm-extensions-manager
+subjects:
+- kind: ServiceAccount
+  name: manager
+  namespace: hetzner-krm-extensions-system

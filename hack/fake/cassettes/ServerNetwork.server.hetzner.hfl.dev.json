@@ -1,0 +1,57 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/servers/42",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/servers/42/actions/attach_to_network",
+      "body": "{\"network\":4711}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000031,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000031",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000031\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/servers/42",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"server\":{\"private_net\":[{\"network\":4711}]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/servers/42",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"server\":{\"private_net\":[{\"network\":4711}]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/servers/42/actions/detach_from_network",
+      "body": "{\"network\":4711}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000032,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000032",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000032\",\"status\":\"success\"}}\n"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/load_balancers",
+      "body": "{\"load_balancer_type\":\"lb11\",\"name\":\"Web Frontend\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000004,\"included_traffic\":10000,\"ingoing_traffic\":1,\"load_balancer_type\":{\"id\":1,\"name\":\"lb11\"},\"name\":\"Web Frontend\",\"outgoing_traffic\":1,\"private_net\":[],\"protection\":{\"delete\":false}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000004,\"included_traffic\":10000,\"ingoing_traffic\":1,\"load_balancer_type\":{\"id\":1,\"name\":\"lb11\"},\"name\":\"Web Frontend\",\"outgoing_traffic\":1,\"private_net\":[],\"protection\":{\"delete\":false}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000004,\"included_traffic\":10000,\"ingoing_traffic\":1,\"load_balancer_type\":{\"id\":1,\"name\":\"lb11\"},\"name\":\"Web Frontend\",\"outgoing_traffic\":1,\"private_net\":[],\"protection\":{\"delete\":false}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/load_balancers/270000004/actions/change_type",
+      "body": "{\"load_balancer_type\":\"changed-load_balancer_type\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000001,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000001\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000004,\"included_traffic\":10000,\"ingoing_traffic\":1,\"load_balancer_type\":{\"id\":1,\"name\":\"changed-load_balancer_type\"},\"name\":\"Web Frontend\",\"outgoing_traffic\":1,\"private_net\":[],\"protection\":{\"delete\":false}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000004,\"included_traffic\":10000,\"ingoing_traffic\":1,\"load_balancer_type\":{\"id\":1,\"name\":\"changed-load_balancer_type\"},\"name\":\"Web Frontend\",\"outgoing_traffic\":1,\"private_net\":[],\"protection\":{\"delete\":false}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000004,\"included_traffic\":10000,\"ingoing_traffic\":1,\"load_balancer_type\":{\"id\":1,\"name\":\"changed-load_balancer_type\"},\"name\":\"Web Frontend\",\"outgoing_traffic\":1,\"private_net\":[],\"protection\":{\"delete\":false}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/load_balancers/270000004/actions/change_type",
+      "body": "{\"load_balancer_type\":\"hfl-live-drift\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000002,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000002",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000002\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000004,\"included_traffic\":10000,\"ingoing_traffic\":1,\"load_balancer_type\":{\"id\":1,\"name\":\"hfl-live-drift\"},\"name\":\"Web Frontend\",\"outgoing_traffic\":1,\"private_net\":[],\"protection\":{\"delete\":false}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/load_balancers/270000004/actions/change_type",
+      "body": "{\"load_balancer_type\":\"changed-load_balancer_type\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000003,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000003\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000004,\"included_traffic\":10000,\"ingoing_traffic\":1,\"load_balancer_type\":{\"id\":1,\"name\":\"changed-load_balancer_type\"},\"name\":\"Web Frontend\",\"outgoing_traffic\":1,\"private_net\":[],\"protection\":{\"delete\":false}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000004,\"included_traffic\":10000,\"ingoing_traffic\":1,\"load_balancer_type\":{\"id\":1,\"name\":\"changed-load_balancer_type\"},\"name\":\"Web Frontend\",\"outgoing_traffic\":1,\"private_net\":[],\"protection\":{\"delete\":false}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/load_balancers/270000004",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/270000004",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
