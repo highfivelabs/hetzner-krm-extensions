@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/certificates",
+      "body": "{\"name\":\"my website cert\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"certificate\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"03:c7:55:9b:2a:d1:04:17:09:f6:d0:7f:18:34:63:d4:3e:5f\",\"id\":270000001,\"name\":\"my website cert\",\"not_valid_after\":\"2019-07-08T09:59:59Z\",\"not_valid_before\":\"2019-01-08T10:00:00Z\",\"status\":{},\"used_by\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/certificates/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"certificate\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"03:c7:55:9b:2a:d1:04:17:09:f6:d0:7f:18:34:63:d4:3e:5f\",\"id\":270000001,\"name\":\"my website cert\",\"not_valid_after\":\"2019-07-08T09:59:59Z\",\"not_valid_before\":\"2019-01-08T10:00:00Z\",\"status\":{},\"used_by\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/certificates/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"certificate\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"03:c7:55:9b:2a:d1:04:17:09:f6:d0:7f:18:34:63:d4:3e:5f\",\"id\":270000001,\"name\":\"my website cert\",\"not_valid_after\":\"2019-07-08T09:59:59Z\",\"not_valid_before\":\"2019-01-08T10:00:00Z\",\"status\":{},\"used_by\":[]}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/certificates/270000001",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"certificate\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"03:c7:55:9b:2a:d1:04:17:09:f6:d0:7f:18:34:63:d4:3e:5f\",\"id\":270000001,\"name\":\"changed-name\",\"not_valid_after\":\"2019-07-08T09:59:59Z\",\"not_valid_before\":\"2019-01-08T10:00:00Z\",\"status\":{},\"used_by\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/certificates/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"certificate\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"03:c7:55:9b:2a:d1:04:17:09:f6:d0:7f:18:34:63:d4:3e:5f\",\"id\":270000001,\"name\":\"changed-name\",\"not_valid_after\":\"2019-07-08T09:59:59Z\",\"not_valid_before\":\"2019-01-08T10:00:00Z\",\"status\":{},\"used_by\":[]}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/certificates/270000001",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"certificate\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"03:c7:55:9b:2a:d1:04:17:09:f6:d0:7f:18:34:63:d4:3e:5f\",\"id\":270000001,\"name\":\"hfl-live-drift\",\"not_valid_after\":\"2019-07-08T09:59:59Z\",\"not_valid_before\":\"2019-01-08T10:00:00Z\",\"status\":{},\"used_by\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/certificates/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"certificate\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"03:c7:55:9b:2a:d1:04:17:09:f6:d0:7f:18:34:63:d4:3e:5f\",\"id\":270000001,\"name\":\"hfl-live-drift\",\"not_valid_after\":\"2019-07-08T09:59:59Z\",\"not_valid_before\":\"2019-01-08T10:00:00Z\",\"status\":{},\"used_by\":[]}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/certificates/270000001",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"certificate\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"03:c7:55:9b:2a:d1:04:17:09:f6:d0:7f:18:34:63:d4:3e:5f\",\"id\":270000001,\"name\":\"changed-name\",\"not_valid_after\":\"2019-07-08T09:59:59Z\",\"not_valid_before\":\"2019-01-08T10:00:00Z\",\"status\":{},\"used_by\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/certificates/270000001",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"certificate\":{\"created\":\"2016-01-30T23:55:00Z\",\"fingerprint\":\"03:c7:55:9b:2a:d1:04:17:09:f6:d0:7f:18:34:63:d4:3e:5f\",\"id\":270000001,\"name\":\"changed-name\",\"not_valid_after\":\"2019-07-08T09:59:59Z\",\"not_valid_before\":\"2019-01-08T10:00:00Z\",\"status\":{},\"used_by\":[]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/certificates/270000001",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/certificates/270000001",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

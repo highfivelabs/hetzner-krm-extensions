@@ -1,0 +1,127 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/networks",
+      "body": "{\"ip_range\":\"10.0.0.0/16\",\"name\":\"mynet\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000005,\"ip_range\":\"10.0.0.0/16\",\"load_balancers\":[],\"name\":\"mynet\",\"protection\":{\"delete\":false},\"servers\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000005,\"ip_range\":\"10.0.0.0/16\",\"load_balancers\":[],\"name\":\"mynet\",\"protection\":{\"delete\":false},\"servers\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000005,\"ip_range\":\"10.0.0.0/16\",\"load_balancers\":[],\"name\":\"mynet\",\"protection\":{\"delete\":false},\"servers\":[]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/networks/270000005/actions/change_ip_range",
+      "body": "{\"ip_range\":\"changed-ip_range\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000004,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000004\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000005,\"ip_range\":\"changed-ip_range\",\"load_balancers\":[],\"name\":\"mynet\",\"protection\":{\"delete\":false},\"servers\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000005,\"ip_range\":\"changed-ip_range\",\"load_balancers\":[],\"name\":\"mynet\",\"protection\":{\"delete\":false},\"servers\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000005,\"ip_range\":\"changed-ip_range\",\"load_balancers\":[],\"name\":\"mynet\",\"protection\":{\"delete\":false},\"servers\":[]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/networks/270000005/actions/change_ip_range",
+      "body": "{\"ip_range\":\"hfl-live-drift\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000005,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000005\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000005,\"ip_range\":\"hfl-live-drift\",\"load_balancers\":[],\"name\":\"mynet\",\"protection\":{\"delete\":false},\"servers\":[]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/networks/270000005/actions/change_ip_range",
+      "body": "{\"ip_range\":\"changed-ip_range\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000006,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000006\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000005,\"ip_range\":\"changed-ip_range\",\"load_balancers\":[],\"name\":\"mynet\",\"protection\":{\"delete\":false},\"servers\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000005,\"ip_range\":\"changed-ip_range\",\"load_balancers\":[],\"name\":\"mynet\",\"protection\":{\"delete\":false},\"servers\":[]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/networks/270000005",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/networks/270000005",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

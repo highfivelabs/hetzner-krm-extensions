@@ -1,0 +1,13 @@
+service,resources_total,resources_official,resources_ours_beyond,pct_covered
+certificates,1,0,1,100.0
+firewalls,1,0,1,100.0
+floating_ips,1,0,1,100.0
+images,1,0,1,100.0
+load_balancers,1,0,1,100.0
+networks,1,0,1,100.0
+placement_groups,1,0,1,100.0
+primary_ips,1,0,1,100.0
+servers,1,0,1,100.0
+ssh_keys,1,0,1,100.0
+volumes,1,0,1,100.0
+zones,2,0,2,100.0

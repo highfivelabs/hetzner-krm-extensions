@@ -1,0 +1,40 @@
+{
+ "hetznercloud/hcloud": {
+  "tf_version": "1.71.0",
+  "downloads": 24773588,
+  "total": 30,
+  "covered_by_operators": [],
+  "gaps": [
+   "hcloud_certificate",
+   "hcloud_firewall",
+   "hcloud_firewall_attachment",
+   "hcloud_floating_ip",
+   "hcloud_floating_ip_assignment",
+   "hcloud_inference_token",
+   "hcloud_load_balancer",
+   "hcloud_load_balancer_network",
+   "hcloud_load_balancer_service",
+   "hcloud_load_balancer_target",
+   "hcloud_managed_certificate",
+   "hcloud_network",
+   "hcloud_network_route",
+   "hcloud_network_subnet",
+   "hcloud_placement_group",
+   "hcloud_primary_ip",
+   "hcloud_rdns",
+   "hcloud_server",
+   "hcloud_server_network",
+   "hcloud_snapshot",
+   "hcloud_ssh_key",
+   "hcloud_storage_box",
+   "hcloud_storage_box_snapshot",
+   "hcloud_storage_box_subaccount",
+   "hcloud_uploaded_certificate",
+   "hcloud_volume",
+   "hcloud_volume_attachment",
+   "hcloud_zone",
+   "hcloud_zone_record",
+   "hcloud_zone_rrset"
+  ]
+ }
+}

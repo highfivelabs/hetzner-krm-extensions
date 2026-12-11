@@ -1,0 +1,32 @@
+# One record of an RRSet, leaving the others alone: POST
+# .../rrsets/{rr_name}/{rr_type}/actions/add_records, undone by
+# .../remove_records; read back in the RRSet's records.
+terraform: [hcloud_zone_record]
+kind: ZoneRecord
+group: zone
+shape: assoc
+params:
+  zone: {type: string}
+  name: {type: string}
+  type: {type: string}
+fields:
+  value: {type: string}
+  comment: {type: string}
+  ttl: {type: integer}
+required: [value]
+envelope: rrset
+link: {at: records, key: value, field: value}
+create:
+  method: POST
+  path: /zones/{zone}/rrsets/{name}/{type}/actions/add_records
+  request: {records: [{value: "{value}", comment: "{comment}"}], ttl: "{ttl}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /zones/{zone}/rrsets/{name}/{type}
+delete:
+  method: POST
+  path: /zones/{zone}/rrsets/{name}/{type}/actions/remove_records
+  request: {records: [{value: "{value}"}]}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {zone: example.com, name: www, type: A, value: 203.0.113.10}

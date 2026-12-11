@@ -1,0 +1,29 @@
+# A label target of a load balancer: POST
+# /load_balancers/{id}/actions/add_target, undone by .../remove_target; read
+# back in the load balancer's targets.
+terraform: [hcloud_load_balancer_target]
+kind: LoadBalancerLabelTarget
+group: load
+shape: assoc
+params:
+  load_balancer_id: {type: integer}
+fields:
+  selector: {type: string}
+  use_private_ip: {type: boolean}
+required: [selector]
+envelope: load_balancer
+link: {at: targets, key: label_selector/selector, field: selector}
+create:
+  method: POST
+  path: /load_balancers/{load_balancer_id}/actions/add_target
+  request: {type: label_selector, label_selector: {selector: "{selector}"}, use_private_ip: "{use_private_ip}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /load_balancers/{load_balancer_id}
+delete:
+  method: POST
+  path: /load_balancers/{load_balancer_id}/actions/remove_target
+  request: {type: label_selector, label_selector: {selector: "{selector}"}}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {load_balancer_id: 4711, selector: env=prod}

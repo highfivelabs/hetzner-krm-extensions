@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/volumes",
+      "body": "{\"name\":\"databases-storage\",\"size\":42}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000010,\"linux_device\":\"/dev/disk/by-id/scsi-0HC_Volume_4711\",\"name\":\"databases-storage\",\"protection\":{\"delete\":false},\"size\":42,\"status\":\"available\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/volumes/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000010,\"linux_device\":\"/dev/disk/by-id/scsi-0HC_Volume_4711\",\"name\":\"databases-storage\",\"protection\":{\"delete\":false},\"size\":42,\"status\":\"available\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/volumes/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000010,\"linux_device\":\"/dev/disk/by-id/scsi-0HC_Volume_4711\",\"name\":\"databases-storage\",\"protection\":{\"delete\":false},\"size\":42,\"status\":\"available\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/volumes/270000010",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000010,\"linux_device\":\"/dev/disk/by-id/scsi-0HC_Volume_4711\",\"name\":\"changed-name\",\"protection\":{\"delete\":false},\"size\":42,\"status\":\"available\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/volumes/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000010,\"linux_device\":\"/dev/disk/by-id/scsi-0HC_Volume_4711\",\"name\":\"changed-name\",\"protection\":{\"delete\":false},\"size\":42,\"status\":\"available\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/volumes/270000010",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000010,\"linux_device\":\"/dev/disk/by-id/scsi-0HC_Volume_4711\",\"name\":\"hfl-live-drift\",\"protection\":{\"delete\":false},\"size\":42,\"status\":\"available\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/volumes/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000010,\"linux_device\":\"/dev/disk/by-id/scsi-0HC_Volume_4711\",\"name\":\"hfl-live-drift\",\"protection\":{\"delete\":false},\"size\":42,\"status\":\"available\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/volumes/270000010",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000010,\"linux_device\":\"/dev/disk/by-id/scsi-0HC_Volume_4711\",\"name\":\"changed-name\",\"protection\":{\"delete\":false},\"size\":42,\"status\":\"available\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/volumes/270000010",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"volume\":{\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000010,\"linux_device\":\"/dev/disk/by-id/scsi-0HC_Volume_4711\",\"name\":\"changed-name\",\"protection\":{\"delete\":false},\"size\":42,\"status\":\"available\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/volumes/270000010",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/volumes/270000010",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

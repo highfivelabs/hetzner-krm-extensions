@@ -1,0 +1,57 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/load_balancers/4711",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/load_balancers/4711/actions/add_service",
+      "body": "{\"destination_port\":8443,\"health_check\":{\"interval\":15,\"port\":8443,\"protocol\":\"tcp\",\"retries\":3,\"timeout\":10},\"listen_port\":443,\"protocol\":\"tcp\",\"proxyprotocol\":false}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000023,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000023",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000023\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/4711",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"services\":[{\"listen_port\":443}]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/load_balancers/4711",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"load_balancer\":{\"services\":[{\"listen_port\":443}]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/load_balancers/4711/actions/delete_service",
+      "body": "{\"listen_port\":443}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000024,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000024",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000024\",\"status\":\"success\"}}\n"
+    }
+  ]
+}

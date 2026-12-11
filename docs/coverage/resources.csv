@@ -1,0 +1,14 @@
+service,resource,shape,terraform,official_terraform,ours_kinds
+certificates,/certificates/{id},crud,hcloud_certificate;hcloud_managed_certificate;hcloud_uploaded_certificate,,Certificate
+firewalls,/firewalls/{id},crud,hcloud_firewall,,Firewall;FirewallLabelAttachment;FirewallServerAttachment
+floating_ips,/floating_ips/{id},crud,hcloud_floating_ip,,FloatingIp;FloatingIpAssignment;FloatingIpRdns
+images,/images/{id},upsert,,,Snapshot
+load_balancers,/load_balancers/{id},crud,hcloud_load_balancer,,LoadBalancer;LoadBalancerIpTarget;LoadBalancerLabelTarget;LoadBalancerNetwork;LoadBalancerServerTarget;LoadBalancerService
+networks,/networks/{id},crud,hcloud_network,,Network;NetworkRoute;NetworkSubnet
+placement_groups,/placement_groups/{id},crud,hcloud_placement_group,,PlacementGroup
+primary_ips,/primary_ips/{id},crud,hcloud_primary_ip,,PrimaryIp;PrimaryIpRdns
+servers,/servers/{id},crud,hcloud_server,,Server;ServerNetwork
+ssh_keys,/ssh_keys/{id},crud,hcloud_ssh_key,,SshKey
+volumes,/volumes/{id},crud,hcloud_volume,,Volume;VolumeAttachment
+zones,/zones/{id_or_name},crud,hcloud_zone,,Zone
+zones,/zones/{id_or_name}/rrsets/{rr_name}/{rr_type},upsert,hcloud_zone_rrset,,ZoneRecord;ZoneRrset

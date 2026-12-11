@@ -1,0 +1,134 @@
+vendor: hetzner
+title: Hetzner
+groupSuffix: hetzner.hfl.dev
+connectionKind: Connection
+credentialKeys:
+- token
+baseURLHelp: Hetzner Cloud API base URL; default https://api.hetzner.cloud/v1.
+terraform:
+  provider: hetznercloud/hcloud
+  prefix: hcloud
+  gaps: terraform-gaps.json
+specs:
+- file: specs/hetzner-cloud.json
+  url: https://docs.hetzner.cloud/cloud.spec.json
+  sha256: e602a317eecdadc5c10429d07959e23788f983e0d4b3c660e6d337ec011a4330
+envelope:
+  auto: true
+# Kinds written by hand go in hack/gen/kinds/*.yaml: the links Hetzner makes
+# and undoes by actions, and a snapshot, which a server action creates.
+handwritten:
+  dir: kinds
+draftNotes:
+  # Served by api.hetzner.com, another host than the Cloud API's
+  # (docs.hetzner.cloud/hetzner.spec.json); the runtime has one base URL per
+  # Connection.
+  hcloud_storage_box: >-
+    Storage boxes are on api.hetzner.com, another host than the Cloud API's;
+    not built yet.
+  hcloud_storage_box_snapshot: >-
+    api.hetzner.com, as hcloud_storage_box.
+  hcloud_storage_box_subaccount: >-
+    api.hetzner.com, as hcloud_storage_box.
+  hcloud_inference_token: >-
+    api.hetzner.com, as hcloud_storage_box.
+overrides:
+  kindNames:
+    /certificates/{id}: Certificate
+  map:
+    # One certificate resource with two types ("uploaded", "managed"), as
+    # three Terraform types.
+    hcloud_certificate: /certificates/{id}
+    hcloud_managed_certificate: /certificates/{id}
+    hcloud_uploaded_certificate: /certificates/{id}
+    hcloud_floating_ip: /floating_ips/{id}
+    hcloud_primary_ip: /primary_ips/{id}
+  # A server is created before it runs, with status initializing.
+  settle:
+    /servers/{id}: {field: status, ready: [running, "off"], failed: [unknown]}
+  # Sent as a name or ID, read back as the object it names.
+  compare:
+    /servers/{id}: {server_type: nameObject, image: nameObject, location: nameObject, placement_group: nameObject}
+    /load_balancers/{id}: {load_balancer_type: nameObject, location: nameObject}
+    /volumes/{id}: {location: nameObject}
+    /floating_ips/{id}: {home_location: nameObject}
+    /primary_ips/{id}: {location: nameObject}
+  # Fields the API changes only by an action, read at /actions/{id} until it
+  # is done. A server changes type only while off, and keeps its disk size
+  # (upgrade_disk: true cannot be undone).
+  actions:
+    /servers/{id}:
+    - fields: [server_type]
+      calls:
+      - method: POST
+        path: /servers/{id}/actions/poweroff
+        when: {status: running}
+        await: &a {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+      - method: POST
+        path: /servers/{id}/actions/change_type
+        request: {server_type: "{server_type}"}
+        await: *a
+      - method: POST
+        path: /servers/{id}/actions/poweron
+        when: {status: running}
+        await: *a
+    /volumes/{id}:
+    - fields: [size]
+      calls:
+      - method: POST
+        path: /volumes/{id}/actions/resize
+        request: {size: "{size}"}
+        await: *a
+    /load_balancers/{id}:
+    - fields: [algorithm]
+      calls:
+      - method: POST
+        path: /load_balancers/{id}/actions/change_algorithm
+        request: {type: "{algorithm.type}"}
+        await: *a
+    - fields: [load_balancer_type]
+      calls:
+      - method: POST
+        path: /load_balancers/{id}/actions/change_type
+        request: {load_balancer_type: "{load_balancer_type}"}
+        await: *a
+    /networks/{id}:
+    - fields: [ip_range]
+      calls:
+      - method: POST
+        path: /networks/{id}/actions/change_ip_range
+        request: {ip_range: "{ip_range}"}
+        await: *a
+    /firewalls/{id}:
+    - fields: [rules]
+      calls:
+      - method: POST
+        path: /firewalls/{id}/actions/set_rules
+        request: {rules: "{rules}"}
+        await: {id: actions/0/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+    /zones/{id_or_name}:
+    - fields: [ttl]
+      calls:
+      - method: POST
+        path: /zones/{id_or_name}/actions/change_ttl
+        request: {ttl: "{ttl}"}
+        await: *a
+    - fields: [primary_nameservers]
+      calls:
+      - method: POST
+        path: /zones/{id_or_name}/actions/change_primary_nameservers
+        request: {primary_nameservers: "{primary_nameservers}"}
+        await: *a
+    /zones/{id_or_name}/rrsets/{rr_name}/{rr_type}:
+    - fields: [ttl]
+      calls:
+      - method: POST
+        path: /zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/change_ttl
+        request: {ttl: "{ttl}"}
+        await: *a
+    - fields: [records]
+      calls:
+      - method: POST
+        path: /zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/set_records
+        request: {records: "{records}"}
+        await: *a

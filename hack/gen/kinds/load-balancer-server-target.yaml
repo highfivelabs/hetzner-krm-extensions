@@ -1,0 +1,29 @@
+# A server target of a load balancer: POST
+# /load_balancers/{id}/actions/add_target, undone by .../remove_target; read
+# back in the load balancer's targets.
+terraform: [hcloud_load_balancer_target]
+kind: LoadBalancerServerTarget
+group: load
+shape: assoc
+params:
+  load_balancer_id: {type: integer}
+fields:
+  server: {type: integer}
+  use_private_ip: {type: boolean}
+required: [server]
+envelope: load_balancer
+link: {at: targets, key: server/id, field: server}
+create:
+  method: POST
+  path: /load_balancers/{load_balancer_id}/actions/add_target
+  request: {type: server, server: {id: "{server}"}, use_private_ip: "{use_private_ip}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /load_balancers/{load_balancer_id}
+delete:
+  method: POST
+  path: /load_balancers/{load_balancer_id}/actions/remove_target
+  request: {type: server, server: {id: "{server}"}}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {load_balancer_id: 4711, server: 42}

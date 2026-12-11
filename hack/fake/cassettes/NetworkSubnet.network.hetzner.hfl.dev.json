@@ -1,0 +1,57 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/networks/4711",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/networks/4711/actions/add_subnet",
+      "body": "{\"ip_range\":\"10.0.1.0/24\",\"network_zone\":\"eu-central\",\"type\":\"cloud\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000027,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000027",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000027\",\"status\":\"success\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/4711",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"subnets\":[{\"ip_range\":\"10.0.1.0/24\"}]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/networks/4711",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"network\":{\"subnets\":[{\"ip_range\":\"10.0.1.0/24\"}]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/networks/4711/actions/delete_subnet",
+      "body": "{\"ip_range\":\"10.0.1.0/24\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":990000028,\"status\":\"in-progress\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/actions/990000028",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"action\":{\"id\":\"990000028\",\"status\":\"success\"}}\n"
+    }
+  ]
+}

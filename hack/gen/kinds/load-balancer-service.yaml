@@ -1,0 +1,63 @@
+# A service of a load balancer: POST
+# /load_balancers/{id}/actions/add_service, undone by .../delete_service
+# with its listen_port; read back in the load balancer's services. A change
+# removes the service and adds it again.
+terraform: [hcloud_load_balancer_service]
+kind: LoadBalancerService
+group: load
+shape: assoc
+params:
+  load_balancer_id: {type: integer}
+fields:
+  protocol: {type: string, enum: [tcp, http, https]}
+  listen_port: {type: integer}
+  destination_port: {type: integer}
+  proxyprotocol: {type: boolean}
+  health_check:
+    type: object
+    properties:
+      protocol: {type: string}
+      port: {type: integer}
+      interval: {type: integer}
+      timeout: {type: integer}
+      retries: {type: integer}
+      http:
+        type: object
+        properties:
+          domain: {type: string}
+          path: {type: string}
+          response: {type: string}
+          status_codes: {type: array, items: {type: string}}
+          tls: {type: boolean}
+  http:
+    type: object
+    properties:
+      cookie_name: {type: string}
+      cookie_lifetime: {type: integer}
+      certificates: {type: array, items: {type: integer}}
+      redirect_http: {type: boolean}
+      sticky_sessions: {type: boolean}
+      timeout_idle: {type: integer}
+required: [protocol, listen_port, destination_port, proxyprotocol, health_check]
+envelope: load_balancer
+link: {at: services, key: listen_port, field: listen_port}
+create:
+  method: POST
+  path: /load_balancers/{load_balancer_id}/actions/add_service
+  request: {protocol: "{protocol}", listen_port: "{listen_port}", destination_port: "{destination_port}", proxyprotocol: "{proxyprotocol}", health_check: "{health_check}", http: "{http}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /load_balancers/{load_balancer_id}
+delete:
+  method: POST
+  path: /load_balancers/{load_balancer_id}/actions/delete_service
+  request: {listen_port: "{listen_port}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample:
+  load_balancer_id: 4711
+  protocol: tcp
+  listen_port: 443
+  destination_port: 8443
+  proxyprotocol: false
+  health_check: {protocol: tcp, port: 8443, interval: 15, timeout: 10, retries: 3}

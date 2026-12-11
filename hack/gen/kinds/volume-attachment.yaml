@@ -1,0 +1,27 @@
+# A volume attached to a server: POST /volumes/{id}/actions/attach, undone
+# by .../detach; read back as the volume's server (null when detached).
+terraform: [hcloud_volume_attachment]
+kind: VolumeAttachment
+group: volume
+shape: assoc
+params:
+  volume_id: {type: integer}
+fields:
+  server: {type: integer}
+  automount: {type: boolean}
+required: [server]
+envelope: volume
+link: {at: server, one: true, field: server}
+create:
+  method: POST
+  path: /volumes/{volume_id}/actions/attach
+  request: {assignee: {id: "{server}", type: server}, automount: "{automount}"}
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /volumes/{volume_id}
+delete:
+  method: POST
+  path: /volumes/{volume_id}/actions/detach
+  await: {id: action/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {volume_id: 4711, server: 42}

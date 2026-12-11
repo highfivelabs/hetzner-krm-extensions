@@ -1,0 +1,28 @@
+# A firewall applied to servers by label: POST
+# /firewalls/{id}/actions/apply_to_resources, undone by
+# .../remove_from_resources; read back in the firewall's applied_to.
+terraform: [hcloud_firewall_attachment]
+kind: FirewallLabelAttachment
+group: firewall
+shape: assoc
+params:
+  firewall_id: {type: integer}
+fields:
+  selector: {type: string}
+required: [selector]
+envelope: firewall
+link: {at: applied_to, key: label_selector/selector, field: selector}
+create:
+  method: POST
+  path: /firewalls/{firewall_id}/actions/apply_to_resources
+  request: {apply_to: [{type: label_selector, label_selector: {selector: "{selector}"}}]}
+  await: {id: actions/0/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+read:
+  method: GET
+  path: /firewalls/{firewall_id}
+delete:
+  method: POST
+  path: /firewalls/{firewall_id}/actions/remove_from_resources
+  request: {remove_from: [{type: label_selector, label_selector: {selector: "{selector}"}}]}
+  await: {id: actions/0/id, path: "/actions/{id}", status: action/status, done: [success], failed: [error]}
+sample: {firewall_id: 4711, selector: env=prod}

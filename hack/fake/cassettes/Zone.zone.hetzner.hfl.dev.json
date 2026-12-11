@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/zones",
+      "body": "{\"mode\":\"primary\",\"name\":\"example.com\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"zone\":{\"authoritative_nameservers\":{\"assigned\":[],\"delegated\":[],\"delegation_last_check\":\"2016-01-30T23:55:00Z\"},\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000011,\"mode\":\"primary\",\"name\":\"example.com\",\"protection\":{\"delete\":false},\"record_count\":1,\"registrar\":\"hetzner\",\"status\":\"ok\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"zone\":{\"authoritative_nameservers\":{\"assigned\":[],\"delegated\":[],\"delegation_last_check\":\"2016-01-30T23:55:00Z\"},\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000011,\"mode\":\"primary\",\"name\":\"example.com\",\"protection\":{\"delete\":false},\"record_count\":1,\"registrar\":\"hetzner\",\"status\":\"ok\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"zone\":{\"authoritative_nameservers\":{\"assigned\":[],\"delegated\":[],\"delegation_last_check\":\"2016-01-30T23:55:00Z\"},\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000011,\"mode\":\"primary\",\"name\":\"example.com\",\"protection\":{\"delete\":false},\"record_count\":1,\"registrar\":\"hetzner\",\"status\":\"ok\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/270000011",
+      "body": "{\"mode\":\"changed-mode\",\"name\":\"example.com\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"zone\":{\"authoritative_nameservers\":{\"assigned\":[],\"delegated\":[],\"delegation_last_check\":\"2016-01-30T23:55:00Z\"},\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000011,\"mode\":\"changed-mode\",\"name\":\"example.com\",\"protection\":{\"delete\":false},\"record_count\":1,\"registrar\":\"hetzner\",\"status\":\"ok\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"zone\":{\"authoritative_nameservers\":{\"assigned\":[],\"delegated\":[],\"delegation_last_check\":\"2016-01-30T23:55:00Z\"},\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000011,\"mode\":\"changed-mode\",\"name\":\"example.com\",\"protection\":{\"delete\":false},\"record_count\":1,\"registrar\":\"hetzner\",\"status\":\"ok\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/270000011",
+      "body": "{\"mode\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"zone\":{\"authoritative_nameservers\":{\"assigned\":[],\"delegated\":[],\"delegation_last_check\":\"2016-01-30T23:55:00Z\"},\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000011,\"mode\":\"hfl-live-drift\",\"name\":\"example.com\",\"protection\":{\"delete\":false},\"record_count\":1,\"registrar\":\"hetzner\",\"status\":\"ok\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"zone\":{\"authoritative_nameservers\":{\"assigned\":[],\"delegated\":[],\"delegation_last_check\":\"2016-01-30T23:55:00Z\"},\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000011,\"mode\":\"hfl-live-drift\",\"name\":\"example.com\",\"protection\":{\"delete\":false},\"record_count\":1,\"registrar\":\"hetzner\",\"status\":\"ok\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/270000011",
+      "body": "{\"mode\":\"changed-mode\",\"name\":\"example.com\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"zone\":{\"authoritative_nameservers\":{\"assigned\":[],\"delegated\":[],\"delegation_last_check\":\"2016-01-30T23:55:00Z\"},\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000011,\"mode\":\"changed-mode\",\"name\":\"example.com\",\"protection\":{\"delete\":false},\"record_count\":1,\"registrar\":\"hetzner\",\"status\":\"ok\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/270000011",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"zone\":{\"authoritative_nameservers\":{\"assigned\":[],\"delegated\":[],\"delegation_last_check\":\"2016-01-30T23:55:00Z\"},\"created\":\"2016-01-30T23:55:00Z\",\"id\":270000011,\"mode\":\"changed-mode\",\"name\":\"example.com\",\"protection\":{\"delete\":false},\"record_count\":1,\"registrar\":\"hetzner\",\"status\":\"ok\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/zones/270000011",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/zones/270000011",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
